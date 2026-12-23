@@ -173,8 +173,11 @@ const R=P.map(p=>({p,h:p.tests.filter(t=>hit(t,q)),nm:hit(p.name,q)})).filter(r=
 $('res').innerHTML=R.length?`<p>${R.length===1?'باقة واحدة':R.length===2?'باقتان':R.length<11?R.length+' باقات':R.length+' باقة'}، من الأقل سعراً</p>`+R.map(r=>`<button data-o="${r.p.id}">${im(r.p.img)}<span><b>${r.p.name}</b><small>${r.h.length?r.h.slice(0,2).join('، '):cnt(r.p.tests.length)}</small></span><span class="num">${n(r.p.price)}</span></button>`).join(''):`<p>لم نجد هذا الفحص ضمن الباقات. <a style="color:var(--link)" target="_blank" rel="noopener" href="${wa('مرحباً، هل يتوفر لديكم هذا الفحص: '+$('q').value+'؟')}">اسألنا عنه على واتساب</a></p>`};
 $('q').oninput=find;$('clr').onclick=()=>{$('q').value='';find();$('q').focus()};
 $('chips').onclick=e=>{if(e.target.tagName==='BUTTON'){$('q').value=e.target.textContent;find()}};
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a){e.preventDefault();const s=$(a.getAttribute('href').slice(1));if(s)s.scrollIntoView({block:'start'})}});
 const D=$('dlg');
 document.addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(b){const p=P.find(x=>x.id==b.dataset.o),q=words();
 D.innerHTML=`<div class="dh">${im(p.img)}<div><h3 id="dt">${p.name}</h3>${price(p)}</div><button class="x" aria-label="إغلاق">×</button></div><ul class="dl" tabindex="0">${p.tests.map(t=>{const m=t.match(/^(.*?) \((.*)\)$/);return `<li class="${q.length&&hit(t,q)?'hit':''}">${ic('ck')}<span>${m?`${m[1]} <bdi>${m[2]}</bdi>`:t}</span></li>`}).join('')}</ul><div class="df"><span>${p.prep||'اسألنا عن التحضير المطلوب عند الحجز'}</span><a class="b p" target="_blank" rel="noopener" href="${book(p)}">${ic('wa')}احجز هذه الباقة</a></div>`;
-D.showModal()}else if(e.target===D||e.target.closest('.x'))D.close()});
+D.style.margin='auto';D.style.maxHeight=Math.round(Math.min(innerHeight*.88,(screen.availHeight||800)*.72,820))+'px';D.showModal();
+// داخل إطار طويل مثل Google Sites: افتح النافذة قرب مكان الضغط لا في منتصف الإطار
+if(innerHeight>(screen.availHeight||800)*.95){const y=e.clientY||b.getBoundingClientRect().top;D.style.margin=Math.max(10,Math.min(y-D.offsetHeight/2,innerHeight-D.offsetHeight-10))+'px auto auto'}}else if(e.target===D||e.target.closest('.x'))D.close()});
 }</script></body></html>
